@@ -1,163 +1,85 @@
-import React, { useRef, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleDarkMode } from "../../redux/features/themeSlice";
 
+const links = [
+  ["about", "About"],
+  ["services", "Services"],
+  ["portfolio", "Portfolio"],
+  ["contact", "Contact"],
+];
+
 const Header = () => {
-  const headerRef = useRef(null);
-  const menuRef = useRef(null);
   const dispatch = useDispatch();
-
-  const isDarkMode = useSelector((state) => state.darkMode.value);
-
-  const stickyHeader = () => {
-    window.addEventListener("scroll", () => {
-      if (
-        document.body.scrollTop > 80 ||
-        document.documentElement.scrollTop > 80
-      ) {
-        headerRef.current.classList.add("sticky__header");
-      } else {
-        headerRef.current.classList.remove("sticky__header");
-      }
-    });
-  };
+  const dark = useSelector((s) => s.darkMode.value);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("about");
+  const [stuck, setStuck] = useState(false);
 
   useEffect(() => {
-    stickyHeader();
-    return window.removeEventListener("scroll", stickyHeader);
+    const onScroll = () => setStuck(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    links.forEach(([id]) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+      io.disconnect();
+    };
   }, []);
 
-  const handleClick = (e) => {
-    e.preventDefault();
-
-    const targetAttr = e.target.getAttribute("href");
-    const location = document.querySelector(targetAttr).offsetTop;
-
-    window.scrollTo({
-      top: location - 80,
-      left: 0,
-    });
-  };
-
-  const toggleMenu = () => {
-    menuRef.current.classList.toggle("show__menu");
-  };
-
   return (
-    <header
-      ref={headerRef}
-      className={
-        !isDarkMode
-          ? `w-full h-[80px] leading-[80px] flex items-center bg-slate-300 `
-          : `w-full h-[80px] leading-[80px] flex items-center bg-[#12141e]`
-      }
-    >
-      <div className="container">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-[10px]">
-            <span className="w-[35px] h-[35px] bg-[#8873ef] text-white text-[18px] font-[500] rounded-full flex items-center justify-center">
-              H
-            </span>
-            <div className="leading-[20px]">
-              <h2
-                className={
-                  !isDarkMode
-                    ? `text-2xl text-[#193256] font-[700]`
-                    : `text-2xl text-[#fff] font-[700]`
-                }
-              >
-                Hrithik
-              </h2>
-              <p
-                className={
-                  !isDarkMode
-                    ? `text-lg text-[#193256] text-[14px] font-[500]`
-                    : `text-lg text-gray-400 text-[14px] font-[500]`
-                }
-              >
-                Portfolio
-              </p>
-            </div>
-          </div>
-          <div
-            className={!isDarkMode ? `menu` : `menuDark`}
-            ref={menuRef}
-            onClick={toggleMenu}
+    <header className={`site-header${stuck ? " is-stuck" : ""}`}>
+      <div className="wrap header-row">
+        <a href="#about" className="brand" aria-label="Hrithik, back to top">
+          <span className="brand-mark">H</span>
+          <span>
+            <strong>Hrithik</strong>
+            <small>Portfolio</small>
+          </span>
+        </a>
+
+        <nav className={`nav${open ? " is-open" : ""}`} aria-label="Main" onClick={() => setOpen(false)}>
+          <ul onClick={(e) => e.stopPropagation()}>
+            {links.map(([id, label]) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={active === id ? "true" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="header-tools">
+          <button
+            className="icon-btn"
+            onClick={() => dispatch(toggleDarkMode())}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
           >
-            <ul className="flex items-center gap-[20px]">
-              <li>
-                <a
-                  onClick={handleClick}
-                  className={
-                    !isDarkMode
-                      ? `text-lg text-[#193256] font-[600] hover:text-[#2d548c]`
-                      : `text-lg text-gray-400 font-[600] hover:text-[#fff]`
-                  }
-                  href="#about"
-                >
-                  About
-                </a>
-              </li>
-              <li>
-                <a
-                  onClick={handleClick}
-                  className={
-                    !isDarkMode
-                      ? `text-lg text-[#193256] font-[600] hover:text-[#2d548c]`
-                      : `text-lg text-gray-400 font-[600] hover:text-[#fff]`
-                  }
-                  href="#services"
-                >
-                  Services
-                </a>
-              </li>
-              <li>
-                <a
-                  onClick={handleClick}
-                  className={
-                    !isDarkMode
-                      ? `text-lg text-[#193256] font-[600] hover:text-[#2d548c]`
-                      : `text-lg text-gray-400 font-[600] hover:text-[#fff]`
-                  }
-                  href="#portfolio"
-                >
-                  Portfolio
-                </a>
-              </li>
-              <li>
-                <a
-                  onClick={handleClick}
-                  className={
-                    !isDarkMode
-                      ? `text-lg text-[#193256] font-[600] hover:text-[#2d548c]`
-                      : `text-lg text-gray-400 font-[600] hover:text-[#fff]`
-                  }
-                  href="#contact"
-                >
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div onClick={() => dispatch(toggleDarkMode())}>
-            {!isDarkMode ? (
-              <i className="ri-moon-fill text-xl text-[#193256] cursor-pointer hover:text-[#2d548c]"></i>
-            ) : (
-              <i className="ri-sun-fill text-xl text-gray-400 cursor-pointer hover:text-[#fff]"></i>
-            )}
-          </div>
-          <div className="flex items-center gap-4 ">
-            <span
-              onClick={toggleMenu}
-              className={
-                !isDarkMode
-                  ? `text-2xl text-[#193256] md:hidden cursor-pointer`
-                  : `text-2xl text-gray-400 md:hidden cursor-pointer`
-              }
-            >
-              <i className="ri-menu-line"></i>
-            </span>
-          </div>
+            <i className={dark ? "ri-sun-fill" : "ri-moon-fill"}></i>
+          </button>
+          <button
+            className="icon-btn menu-btn"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            <i className={open ? "ri-close-line" : "ri-menu-line"}></i>
+          </button>
         </div>
       </div>
     </header>

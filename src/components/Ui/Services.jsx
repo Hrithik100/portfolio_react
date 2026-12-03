@@ -14,109 +14,68 @@ import npm from "../../assets/images/npm.png";
 import node from "../../assets/images/node.png";
 import express from "../../assets/images/express.png";
 import mongodb from "../../assets/images/mongodb.png";
-import ts from "../../assets/images/ts.png"
-import { useSelector } from "react-redux";
+import ts from "../../assets/images/ts.png";
+import rn from "../../assets/images/rn.png";
+import expo from "../../assets/images/expo.png";
+import mysql from "../../assets/images/mysql.png";
 
-const Services = () => {
-  const isDarkMode = useSelector((state) => state.darkMode.value);
-  return (
-    <section
-      className={
-        !isDarkMode
-          ? ``
-          : `bg-gradient-to-r from-[#152642] via-[#1b3154] to-[#244271] ...`
-      }
-      id="services"
-    >
-      <div className="container lg:pt-5">
-        <div className="text-center">
-          <h2
-            className={
-              !isDarkMode
-                ? `text-[#081e21] font-[800] text-[2.4rem] mb-5`
-                : `text-[#fff] font-[800] text-[2.4rem] mb-5`
-            }
-          >
-            Technologies I've been working
-          </h2>
-        </div>
-        <div className="flex flex-col justify-center sm:py-12">
-          <div className="w-full px-2 py-3 sm:max-w-xl sm:mx-auto sm:px-0">
-            <div className="relative text-sm antialiased text-gray-700 text-semibold">
-              <div className="hidden absolute w-1 h-full bg-indigo-300 sm:block left-1/2 transform -translate-x-1/2"></div>
-              <div className="mt-6 sm:mt-0 sm:mb-12">
-                <div className="flex flex-col items-center sm:flex-row">
-                  <div className="flex items-center justify-start w-full mx-auto">
-                    <div className="w-full sm:w-1/2 sm:pr-8">
-                      <div
-                        data-aos="fade-right"
-                        data-aos-duration="1200"
-                        className="bg-white p-4 rounded shadow group hover:bg-[#8873ef] cursor-pointer ease-in duration-150"
-                      >
-                        <h3 className="text-[#8873ef] font-[700] mb-3 group-hover:text-white group-hover:font-[600] text-2xl text-center">
-                          Frontend Development
-                        </h3>
-                        <div className="text-[15px] text-[#193256] group-hover:text-white group-hover:font-[500] leading-7 grid grid-cols-4 gap-4 items-center">
-                          <img
-                            src={js}
-                            alt=""
-                            className="h-11 w-11 rounded-sm"
-                          />
-                          <img src={html} alt="" className="h-11 w-11" />
-                          <img src={css} alt="" className="h-14 w-14" />
-                          <img src={react} alt="" className="h-12 w-12" />
-                          <img src={tailwind} alt="" className="h-7 w-8" />
-                          <img src={redux} alt="" className="h-11 w-11" />
-                          <img src={sass} alt="" className="h-11 w-11" />
-                          <img src={mui} alt="" className="h-11 w-11" />
-                          <img src={ts} alt="" className="h-11 w-11" />
-                          <img src={bootstrap} alt="" className="h-11 w-11" />
-                          <img src={npm} alt="" className="h-11 w-11" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="rounded-full bg-[#8873ef] border-white border-4 w-10 h-10 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 sm:translate-y-0 flex items-center justify-center">
-                    <figure>
-                      <img src={FrontImg} alt="" />
-                    </figure>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-6 sm:mt-0 sm:mb-12">
-                <div className="flex flex-col items-center sm:flex-row">
-                  <div className="flex items-center justify-end w-full mx-auto">
-                    <div className="w-full sm:w-1/2 sm:pl-8">
-                      <div
-                        data-aos="fade-left"
-                        data-aos-duration="1200"
-                        data-aos-delay="50"
-                        className="bg-white p-4 rounded shadow group hover:bg-[#8873ef] cursor-pointer ease-in duration-150"
-                      >
-                        <h3 className="text-[#8873ef] font-[700] mb-3 group-hover:text-white group-hover:font-[600] text-2xl text-center">
-                          Backend Development
-                        </h3>
-                        <div className="text-[15px] text-[#193256] group-hover:text-white group-hover:font-[500] leading-7 grid grid-cols-4 gap-4 items-center">
-                          <img src={node} alt="" className="w-12 h-11" />
-                          <img src={express} alt="" className="w-11 h-11" />
-                          <img src={mongodb} alt="" className="w-13 h-11" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="rounded-full bg-[#8873ef] border-white border-4 w-10 h-10 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 sm:translate-y-0 flex items-center justify-center">
-                    <figure>
-                      <img src={BackImg} alt="" />
-                    </figure>
-                  </div>
-                </div>
-              </div>
-            </div>
+const groups = [
+  {
+    title: "Frontend development",
+    icon: FrontImg,
+    wide: true,
+    items: [
+      ["JavaScript", js],
+      ["HTML", html],
+      ["CSS", css],
+      ["React", react],
+      ["Tailwind", tailwind],
+      ["Redux", redux],
+      ["React Native", rn],
+      ["Expo", expo],
+      ["Sass", sass],
+      ["Material UI", mui],
+      ["TypeScript", ts],
+      ["Bootstrap", bootstrap],
+      ["npm", npm],
+    ],
+  },
+  {
+    title: "Backend development",
+    icon: BackImg,
+    items: [
+      ["Node.js", node],
+      ["Express", express],
+      ["MySQL", mysql],
+      ["MongoDB", mongodb],
+    ],
+  },
+];
+
+const Services = () => (
+  <section className="section" id="services">
+    <div className="wrap">
+      <h2 className="section-title">Technologies I've been working with</h2>
+      <div className="stack">
+        {groups.map((g) => (
+          <div className={`panel${g.wide ? " panel-wide" : ""}`} key={g.title}>
+            <h3>
+              <img src={g.icon} alt="" />
+              {g.title}
+            </h3>
+            <ul className="tiles">
+              {g.items.map(([name, src]) => (
+                <li key={name}>
+                  <img src={src} alt="" />
+                  <span>{name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Services;

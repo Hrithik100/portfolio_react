@@ -1,22 +1,25 @@
 import "./App.css";
 import { useEffect } from "react";
-import Aos from "aos";
+import { useSelector } from "react-redux";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import Hero from "./components/Ui/Hero";
 import Services from "./components/Ui/Services";
 import Portfolio from "./components/Ui/Portfolio";
 import Contact from "./components/Ui/Contact";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 function App() {
+  const dark = useSelector((s) => s.darkMode.value);
+
   useEffect(() => {
-    Aos.init();
-  }, []);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }, [dark]);
+
   return (
     <>
-      <ToastContainer position="top-center" />
+      <ToastContainer position="top-center" theme={dark ? "dark" : "light"} />
       <Header />
       <main>
         <Hero />

@@ -1,8 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App'
 import './index.css'
-import "aos/dist/aos.css"
+import App from './App'
 import "remixicon/fonts/remixicon.css"
 import { Provider } from 'react-redux'
 import { store } from './redux/store';
